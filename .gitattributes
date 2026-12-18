@@ -1,0 +1,6 @@
+*.m -text
+*.png binary
+*.tif binary
+*.jpg binary
+*.bmp binary
+*.md text eol=lf
