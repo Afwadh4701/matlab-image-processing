@@ -1,0 +1,19 @@
+# MATLAB session files, exports and local data
+*.asv
+*.m~
+*.mat
+*.fig
+*.mex*
+*.mlx.bak
+slprj/
+codegen/
+results/
+DigitDataset/
+# Local reports and notes
+*.docx
+*.pdf
+*.zip
+# Editor files
+.DS_Store
+Thumbs.db
+.vscode/
