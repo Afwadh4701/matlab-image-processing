@@ -1,5 +1,7 @@
 # Image processing in MATLAB
 
+**[Explore the boundary comparison](https://afwadh4701.github.io/#project/image-processing)**
+
 **Afwadh Vezhapilly Basheer** · Heriot-Watt University Dubai · B31SE
 
 How much information can I discard before a shape becomes hard to recognise? I explored this with Fourier descriptors, then compared image compression methods and tested how well three skeleton extraction methods preserve the branches of a shape.
@@ -33,6 +35,12 @@ The [Haar example](transforms/haar_roundtrip.m) prints the reconstruction errors
 | [Segmentation](transforms/intensity_segmentation.m) | Six intensity clusters revealed more detail than three but also divided smooth regions. Opening the three-cluster foreground mask removed small regions while retaining larger ones. |
 | [Transform compression](transforms/transform_compression.m) | Compared FFT, DCT, Haar and db4 over six coefficient retention settings from 0.5% to 50% using PSNR and SSIM. At 1% on the cameraman image, db4 produced smoother results than Haar. |
 
+## Check a reconstruction
+
+The [boundary script](transforms/fourier_boundary.m) orders the coefficients by magnitude. For each setting I compare the original complex coordinates with the inverse transform of the retained coefficients. The root mean square displacement is the square root of the mean squared distance between corresponding points.
+
+The boundary example runs on its own binary shape. For the separate [compression experiment](transforms/transform_compression.m), add the image folder to the MATLAB path as shown below. This distinction matters when reproducing the examples on a new machine.
+
 ## Run the image experiments
 
 Set the current folder to the project root before each row. Run each example separately so you can inspect its figures. The image experiments use the Image Processing Toolbox.
@@ -63,5 +71,3 @@ transform_compression
 These experiments formed part of my Image Processing coursework. The original MATLAB source is preserved under descriptive filenames. The chart and documentation were prepared separately for this portfolio. The recorded results come from the coursework and the numerical checks described above. The published package has not been rerun in MATLAB.
 
 The shape comparison uses supplied distance and demonstration code, a Zhang–Suen reference implementation and [Peter Kovesi’s hysteresis thresholding function](skeletons/hysthresh.m). Its original copyright and permission notice are intact. The embedded credit in `cameraman.tif` identifies MathWorks as its distributor with permission from MIT. Sample images and reference routines remain the work of their respective creators.
-
-[More robotics and embedded systems projects](https://github.com/Afwadh4701)
